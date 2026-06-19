@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@source "../index.html";
+@source "../src";
+
+@theme {
+  --color-neonPink: #ff2a6d;
+  --color-neonCyan: #05d9e8;
+  --color-darkBg: #01012b;
+  --font-syne: 'Syne', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+  --font-space: 'Space Grotesk', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+@layer base {
+  html, body, #root {
+    @apply m-0 p-0 w-full h-full bg-black text-white overflow-x-hidden;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Global utility classes for premium effects */
+.glass-panel {
+  @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-neonPink to-neonCyan;
+}
+
+/* Custom Scrollbar for Lenis */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Glitch Effect */
+.glitch-hover {
+  position: relative;
+}
+.glitch-hover:hover::before,
+.glitch-hover:hover::after {
+  content: "The Portal";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+.glitch-hover:hover::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff2a6d;
+  animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+.glitch-hover:hover::after {
+  left: -2px;
+  text-shadow: -2px 0 #05d9e8;
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(20% 0 80% 0); }
+  20% { clip-path: inset(60% 0 10% 0); }
+  40% { clip-path: inset(40% 0 50% 0); }
+  60% { clip-path: inset(80% 0 5% 0); }
+  80% { clip-path: inset(10% 0 70% 0); }
+  100% { clip-path: inset(30% 0 20% 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(10% 0 60% 0); }
+  20% { clip-path: inset(30% 0 20% 0); }
+  40% { clip-path: inset(70% 0 10% 0); }
+  60% { clip-path: inset(20% 0 50% 0); }
+  80% { clip-path: inset(50% 0 30% 0); }
+  100% { clip-path: inset(5% 0 80% 0); }
+}
